@@ -1,6 +1,7 @@
 import { query } from "../config/db.js";
 import AppError from "../../utils/AppError.js";
 import bcrypt from "bcryptjs";
+import jwt from 'jsonwebtoken';
 
 export const signupUser = async (req, res) => {
   const { name, email, phone, password, confirmPassword } = req.body;
@@ -10,7 +11,6 @@ export const signupUser = async (req, res) => {
 
   if (password !== confirmPassword)
     throw new AppError('Passwords do not match!', 400);
-
 
   const isEmailExists = await query(
     `SELECT email FROM users
@@ -50,3 +50,56 @@ export const signupUser = async (req, res) => {
   })
 }
 
+export const loginUser = async (req, res) => {
+  const { email, password } = req.body;
+
+  if (typeof email !== 'string' || !email.trim() || typeof password !== 'string' || !password)
+    throw new AppError('All fields are required.', 400);
+
+  const results = await query(
+    `SELECT user_id, name, email, password_hash,
+    phone, role, created_at, is_active
+    FROM users
+    WHERE email = $1`,
+    [email.trim().toLowerCase()]
+  );
+
+  const user = results.rows[0];
+  if (!user)
+    throw new AppError('Invalid email or password.', 401);
+
+  const isCorrectPassword = await bcrypt.compare(password, user.password_hash);
+
+  if (!isCorrectPassword)
+    throw new AppError('Invalid email or password.', 401);
+
+  if (!user.is_active)
+    throw new AppError('This account is inactive.', 403);
+
+  if (!process.env.JWT_SECRET)
+    throw new AppError('Authentication is not configured.', 500);
+
+  const token = jwt.sign(
+    { id: user.user_id },
+    process.env.JWT_SECRET,
+    { expiresIn: '7d' }
+  );
+
+  res.cookie('app_token', token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    path: '/',
+    maxAge: 7 * 24 * 60 * 60 * 1000
+  });
+
+  res.status(200).json({
+    message: 'Login successfully.',
+    user: {
+      name: user.name, email: user.email,
+      phone: user.phone, role: user.role,
+      createdAt: user.created_at, 
+      isActive: user.is_active
+    }
+  })
+}
