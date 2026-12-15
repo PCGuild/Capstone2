@@ -1,19 +1,27 @@
+# Backend
 backend/node_modules/
 backend/.env
 backend/.env.*
-!.env.example
+!backend/.env.example
 
+# Frontend
 frontend/node_modules/
 frontend/dist/
+frontend/.env
+frontend/.env.*
+
+# Database
 PC GUILD - Supabase.session.sql
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# Dependencies and build files
