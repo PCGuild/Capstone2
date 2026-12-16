@@ -10,33 +10,17 @@ function Login() {
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { login } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setMessage('');
     setIsSubmitting(true);
 
-    try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/api/user/login-user`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ email, password, rememberMe }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.message || 'Unable to log in. Please try again.');
-
-      login(result.user);
-      navigate('/');
-    } catch (error) {
-      setMessage(error.message || 'Unable to connect to the server. Please try again.');
-    } finally {
-      setIsSubmitting(false);
-    }
+    await login({ email, password });
+    navigate('/');
+    setIsSubmitting(false);
   };
 
   return (
@@ -112,7 +96,6 @@ function Login() {
               <Link className="text-xs text-[#0783f9] hover:underline" to="/forgot-password">Forgot Password?</Link>
             </div>
 
-            {message && <p className="mt-4 text-xs leading-[1.4] text-[#b42318]" role="status">{message}</p>}
             <button className="mt-10.5 min-h-10.75 w-full cursor-pointer rounded-xl border-0 bg-[#087ffa] text-xl font-semibold text-white hover:bg-[#006ee0] disabled:cursor-wait disabled:opacity-70" type="submit" disabled={isSubmitting}>
               {isSubmitting ? 'Logging in...' : 'Login'}
             </button>

@@ -1,9 +1,11 @@
 import express from 'express';
-import { signupUser, loginUser } from '../controllers/user.controller.js';
+import { getUserData, signupUser, loginUser } from '../controllers/user.controller.js';
+import authentication from '../middleware/auth.middleware.js';
 
 const router = express.Router();
 
-router.post('/signup-user', signupUser);
-router.post('/login-user', loginUser);
+router.get('/check-auth', authentication, getUserData);
+router.post('/signup', signupUser);
+router.post('/login', loginUser);
 
 export default router
