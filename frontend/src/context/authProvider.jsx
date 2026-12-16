@@ -16,7 +16,7 @@ function AuthProvider({ children }) {
       toast.success(res.data.message);
     } catch (err) {
       console.log(err);
-      toast.success(err.response?.data?.message);
+      toast.error(err.response?.data?.message);
     }
   }
 
