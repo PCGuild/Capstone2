@@ -3,6 +3,25 @@ import AppError from "../../utils/AppError.js";
 import bcrypt from "bcryptjs";
 import jwt from 'jsonwebtoken';
 
+export const getUserData = async (req, res) => {
+  const id = req.user.id; 
+  const result = await query(
+    `SELECT user_id, name, email, 
+    phone, role, is_active, created_at
+    FROM users
+    WHERE user_id = $1`,
+    [id]
+  );
+
+  if (result.rows.length === 0)
+    throw new AppError('User not found.', 404);
+
+  const userData = result.rows[0];
+
+  res.status(200).json({ user: userData });
+}
+
+
 export const signupUser = async (req, res) => {
   const { name, email, phone, password, confirmPassword } = req.body;
   
