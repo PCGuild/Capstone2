@@ -71,7 +71,7 @@ function Signup() {
               Sign Up
             </h2>
             <p className="m-0 text-sm text-[#50545a]">
-              Have already an Account? 
+              Have already an Account?
               <Link className="ml-1.75 text-[#0783f9] hover:underline" to="/login">
                 Log In
               </Link>
@@ -87,6 +87,7 @@ function Signup() {
                 autoComplete="name"
                 value={form.name}
                 onChange={handleChange}
+                placeholder='Full name'
                 required
                 className="
                   mb-5 h-9.75 w-full rounded-[9px] border border-[#9aa9bd]
@@ -105,6 +106,7 @@ function Signup() {
                 autoComplete="email" 
                 value={form.email}
                 onChange={handleChange}
+                placeholder='Email@example.com'
                 required
                 className="
                   mb-5 h-9.75 w-full rounded-[9px] border border-[#9aa9bd]
@@ -123,6 +125,7 @@ function Signup() {
                 autoComplete="new-password"
                 value={form.password}
                 onChange={handleChange}
+                placeholder='Create password'
                 required
                 className="
                   mb-5 h-9.75 w-full rounded-[9px] border border-[#9aa9bd]
@@ -141,6 +144,7 @@ function Signup() {
                 autoComplete="new-password"
                 value={form.confirmPassword}
                 onChange={handleChange}
+                placeholder='Confirm password'
                 required
                 className="
                   mb-5 h-9.75 w-full rounded-[9px] border border-[#9aa9bd]
@@ -156,12 +160,10 @@ function Signup() {
                   type="checkbox" 
                   checked={agreed}
                   onChange={(event) => setAgreed(event.target.checked)}
-                  className="mt-px h-3.75 w-3.75 shrink-0 accent-[#1682ec]" 
+                  className="mt-px h-3.75 w-3.75 shrink-0 accent-[#1682ec] cursor-pointer" 
                 />
                 <span>
-                  I Agree to the 
-                  <a className="text-[#0783f9] hover:underline" href="/terms">Terms and Condition</a> 
-                  and <a className="text-[#0783f9] hover:underline" href="/privacy">Privacy Policy</a>
+                  I Agree to the <a className="text-[#0783f9] hover:underline" href="/terms">Terms and Condition</a> and <a className="text-[#0783f9] hover:underline" href="/privacy">Privacy Policy</a>
                 </span>
               </label>
             </div>
