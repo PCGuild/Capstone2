@@ -48,15 +48,31 @@ function NavBar() {
             </label>
           </form>
 
-          <Link className="flex h-9 w-9 items-center justify-center rounded-full text-[23px] text-black transition-colors hover:bg-gray-100 hover:text-[#0783f9]" to="/messages" aria-label="Messages">
+          <NavLink 
+            className={(props) =>
+              `flex h-9 w-9 items-center justify-center rounded-full text-[23px] hover:bg-gray-100 ${navLinkClass(props)}`
+            }
+            to="/messages" 
+            aria-label="Messages"
+          >
             <IoChatbubbleEllipsesOutline />
-          </Link>
-          <Link className="flex h-9 w-7 items-center justify-center text-[24px] text-black transition-colors hover:text-[#0783f9]" to="/account" aria-label="Account">
+          </NavLink>
+          <NavLink className={(props) =>
+              `flex h-9 w-9 items-center justify-center rounded-full text-[23px] hover:bg-gray-100 ${navLinkClass(props)}`
+            }
+            to="/account" 
+            aria-label="Account"
+          >
             <IoPersonOutline />
-          </Link>
-          <Link className="flex h-9 w-7 items-center justify-center text-[24px] text-black transition-colors hover:text-[#0783f9]" to="/cart" aria-label="Shopping cart">
+          </NavLink>
+          <NavLink className={(props) =>
+              `flex h-9 w-9 items-center justify-center rounded-full text-[23px] hover:bg-gray-100 ${navLinkClass(props)}`
+            }
+            to="/cart" 
+            aria-label="Shopping cart"
+          >
             <IoCartOutline />
-          </Link>
+          </NavLink>
         </div>
       </div>
     </header>

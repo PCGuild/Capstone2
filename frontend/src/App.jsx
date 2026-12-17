@@ -22,7 +22,7 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route path="/" element={<Home />} />
             <Route path="/brands" element={<Brands />} />
-            <Route path="/ " element={<Cart />} />
+            <Route path="/cart" element={<Cart />} />
             <Route path="/categories" element={<Categories />} />
             <Route path="/messages" element={<Messages />} />
             <Route path="/account" element={<Account />} />
