@@ -15,8 +15,8 @@ function NavBar() {
   const handleSearch = (event) => event.preventDefault();
 
   return (
-    <header className="w-full border-b border-[#f0f0f0] bg-[#fdfdfd]">
-      <div className="mx-auto flex h-13.5 w-full max-w-360 items-center justify-between gap-5 px-5 sm:px-8 lg:px-[6.4%]">
+    <header className="w-full bg-[#fdfdfd]">
+      <div className="mx-auto flex py-6 w-full max-w-360 items-center justify-between gap-5 px-5 sm:px-8 lg:px-[6.4%]">
         <Link className="shrink-0 text-2xl font-bold tracking-[-0.7px]" to="/" aria-label="PCGuild home">
           <span className="text-[#0783f9]">PC</span><span className="text-black">Guild</span>
         </Link>
@@ -51,7 +51,7 @@ function NavBar() {
           <Link className="flex h-9 w-9 items-center justify-center rounded-full text-[23px] text-black transition-colors hover:bg-gray-100 hover:text-[#0783f9]" to="/messages" aria-label="Messages">
             <IoChatbubbleEllipsesOutline />
           </Link>
-          <Link className="flex h-9 w-7 items-center justify-center text-[24px] text-black transition-colors hover:text-[#0783f9]" to="/profile" aria-label="Account">
+          <Link className="flex h-9 w-7 items-center justify-center text-[24px] text-black transition-colors hover:text-[#0783f9]" to="/account" aria-label="Account">
             <IoPersonOutline />
           </Link>
           <Link className="flex h-9 w-7 items-center justify-center text-[24px] text-black transition-colors hover:text-[#0783f9]" to="/cart" aria-label="Shopping cart">

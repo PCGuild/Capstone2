@@ -8,7 +8,7 @@ import Cart from './pages/Cart.jsx';
 import Categories from './pages/Categories.jsx';
 import Home from './pages/Home.jsx';
 import Messages from './pages/Messages.jsx';
-import Profile from './pages/Profile.jsx';
+import Account from './pages/Account.jsx';
 import Shop from './pages/Shop.jsx';
 import ProtectedRoute from './components/layout/ProtectedRoute.jsx';
 
@@ -22,10 +22,10 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route path="/" element={<Home />} />
             <Route path="/brands" element={<Brands />} />
-            <Route path="/cart" element={<Cart />} />
+            <Route path="/ " element={<Cart />} />
             <Route path="/categories" element={<Categories />} />
             <Route path="/messages" element={<Messages />} />
-            <Route path="/profile" element={<Profile />} />
+            <Route path="/account" element={<Account />} />
             <Route path="/shop" element={<Shop />} />
           </Route>
         </Routes>
