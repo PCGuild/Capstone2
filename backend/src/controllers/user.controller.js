@@ -3,6 +3,13 @@ import AppError from "../../utils/AppError.js";
 import bcrypt from "bcryptjs";
 import jwt from 'jsonwebtoken';
 
+const cookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: 'lax',
+  path: '/'
+};
+
 export const getUserData = async (req, res) => {
   const id = req.user.id; 
   const result = await query(
@@ -105,10 +112,7 @@ export const loginUser = async (req, res) => {
   );
 
   res.cookie('app_token', token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    path: '/',
+    ...cookieOptions,
     maxAge: 7 * 24 * 60 * 60 * 1000
   });
 
@@ -121,4 +125,9 @@ export const loginUser = async (req, res) => {
       isActive: user.is_active
     }
   })
+}
+
+export const logoutUser = async (req, res) => {
+  res.clearCookie('app_token', cookieOptions);
+  res.status(200).json({ message: 'Logged out.' })
 }
