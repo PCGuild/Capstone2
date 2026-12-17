@@ -69,7 +69,7 @@ const stats = [
 
 export default function Account() {
   const [activeTab, setActiveTab] = useState("Overview");
-  const { user } = useContext(AuthContext);
+  const { user, logout } = useContext(AuthContext);
   const initials = user.name.split(" ")
     .map((n) => n[0]).join("").toUpperCase() || null;
 
@@ -180,7 +180,10 @@ export default function Account() {
 
             {/* Logout */}
             <div className="border-t border-[#E5E7EB] pt-5">
-              <button className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-red-500 transition hover:text-red-700 cursor-pointer">
+              <button 
+                className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-red-500 transition hover:text-red-700 cursor-pointer"
+                onClick={logout}  
+              >
                 <LogOut size={17} />
                 Log out
               </button>
