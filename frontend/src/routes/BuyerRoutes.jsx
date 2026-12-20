@@ -1,9 +1,9 @@
 import { Outlet, Navigate } from "react-router-dom";
 import { useContext } from "react";
-import AuthContext from "../../context/authContext";
-import NavBar from "./NavBar";
+import AuthContext from "../context/authContext";
+import NavBar from "../components/layout/NavBar";
 
-function ProtectedRoute() {
+function BuyerRoutes() {
   const { isLoading, isAuthenticated, user } = useContext(AuthContext);
 
   if (isLoading) {
@@ -30,4 +30,4 @@ function ProtectedRoute() {
   );
 }
 
-export default ProtectedRoute
+export default BuyerRoutes
