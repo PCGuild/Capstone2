@@ -54,6 +54,7 @@ function AuthProvider({ children }) {
 
   const value = useMemo(() => ({
     user,
+    setUser,
     isAuthenticated: Boolean(user),
     isLoading,
     setIsLoading,

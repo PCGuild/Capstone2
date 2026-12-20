@@ -131,3 +131,23 @@ export const logoutUser = async (req, res) => {
   res.clearCookie('app_token', cookieOptions);
   res.status(200).json({ message: 'Logged out.' })
 }
+
+export const hasSellerRole = async (req, res) => {
+  const userId = req.user.id;
+
+  const sellerRes = await query(
+    `SELECT 
+      seller_id, user_id, 
+      store_username, store_name, 
+      contact_email, phone, 
+      verification_status, created_at
+    FROM sellers
+    WHERE user_id = $1`,
+    [userId]
+  );
+
+  if (sellerRes.rows.length === 0)
+    return res.status(200).json({ user: false })
+
+  res.status(200).json({ user: sellerRes.rows[0] });
+} 

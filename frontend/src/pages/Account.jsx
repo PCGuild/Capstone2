@@ -1,4 +1,4 @@
-﻿
+﻿import { useNavigate } from "react-router-dom";
 import { useContext, useState } from "react";
 import {
   ArrowRight,
@@ -68,6 +68,7 @@ const stats = [
 ];
 
 export default function Account() {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("Overview");
   const { user, logout } = useContext(AuthContext);
   const initials = user.name.split(" ")
@@ -99,7 +100,9 @@ export default function Account() {
             </p>
           </div>
 
-          <button className="flex w-fit items-center gap-3 rounded-lg bg-[#159BD5] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#1188BF] cursor-pointer">
+          <button className="flex w-fit items-center gap-3 rounded-lg bg-[#159BD5] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#1188BF] cursor-pointer"
+            onClick={() => navigate("/seller/register")}
+          >
             Become a Seller
             <ChevronRight size={15} />
           </button>
