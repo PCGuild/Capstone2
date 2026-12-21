@@ -1,6 +1,6 @@
 import { BrowserRouter } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
-import AuthProvider from './context/authProvider.jsx';
+import AuthProvider from './context/AuthProvider.jsx';
 import AppRoutes from './routes/AppRoutes.jsx';
 
 function App() {
