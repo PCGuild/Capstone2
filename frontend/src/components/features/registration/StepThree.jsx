@@ -14,11 +14,15 @@ export default function StepThree({
   formFields,
   form,
   files,
+  savedDocuments,
   reviewConfirmed,
   submitted,
   onReviewConfirm,
   onBack,
-  onSubmit,
+  uploadApplication,
+  isSavingDraft,
+  canSaveDraft,
+  canSubmitApplication,
 }) {
   return (
     <div className="mt-4 grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.8fr)_minmax(280px,0.95fr)]">
@@ -47,7 +51,7 @@ export default function StepThree({
             All required documents have been uploaded.
           </p>
           <div className="mt-3 space-y-1.5">
-            {documents.map(({ label }) => (
+            {documents.map(({ label, fieldName }) => (
               <div
                 key={label}
                 className="flex items-center justify-between rounded-md border border-[#E9EDF2] bg-[#F9FAFB] px-3 py-2"
@@ -60,7 +64,7 @@ export default function StepThree({
                   <span className="min-w-0">
                     <span className="block text-[10px] font-semibold">{label}</span>
                     <span className="block truncate text-[10px] text-[#6e7277]">
-                      {files[label]?.name}
+                      {files[label]?.name || (savedDocuments?.[fieldName] ? "Previously uploaded" : "")}
                     </span>
                   </span>
                 </span>
@@ -137,12 +141,16 @@ export default function StepThree({
           >
             <ArrowLeft className="mr-1 inline" size={10} /> Back
           </button>
-          <button className="rounded-md border border-[#D9DEE5] bg-white px-3 py-2 text-[8px] font-semibold cursor-pointer">
-            Save Draft
+          <button
+            onClick={() => uploadApplication('draft')}
+            disabled={!canSaveDraft}
+            className="rounded-md border border-[#D9DEE5] bg-white px-3 py-2 text-[8px] font-semibold cursor-pointer disabled:cursor-wait disabled:opacity-50"
+          >
+            {isSavingDraft ? "Saving..." : "Save Draft"}
           </button>
           <button
-            disabled={!reviewConfirmed || submitted}
-            onClick={onSubmit}
+            disabled={!reviewConfirmed || !canSubmitApplication}
+            onClick={() => uploadApplication('pending')}
             className="rounded-md bg-[#16B978] px-3 py-2 text-[8px] font-semibold text-white disabled:opacity-50 cursor-pointer"
           >
             {submitted ? "Submitted" : "Submit Application"}

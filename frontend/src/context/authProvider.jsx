@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 function AuthProvider({ children }) {
   const [isLoading, setIsLoading] = useState(false);
   const [user, setUser] = useState(null);
+  const [sellerDraftApplication, setSellerDraftApplication] = useState(null);
 
   const login = async (body) => {
     try {
@@ -55,12 +56,14 @@ function AuthProvider({ children }) {
   const value = useMemo(() => ({
     user,
     setUser,
+    sellerDraftApplication,
+    setSellerDraftApplication,
     isAuthenticated: Boolean(user),
     isLoading,
     setIsLoading,
     login,
     logout,
-  }), [user, isLoading]);
+  }), [user, isLoading, sellerDraftApplication]);
 
   return (
     <AuthContext.Provider value={value}>

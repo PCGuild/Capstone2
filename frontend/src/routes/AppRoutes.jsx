@@ -30,7 +30,7 @@ function AppRoutes() {
         <Route path="/shop" element={<Shop />} />
       </Route>
       <Route element={<AuthenticatedRoute />}>
-        <Route path="/seller/register" element={<SellerRegistration />} />
+        <Route path="/seller/application" element={<SellerRegistration />} />
       </Route>
     </Routes>
   )

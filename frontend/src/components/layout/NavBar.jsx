@@ -5,6 +5,7 @@ import {
   IoPersonOutline,
   IoSearchOutline,
 } from 'react-icons/io5';
+import DarkMode from '../common/DarkMode.jsx';
 
 const navLinkClass = ({ isActive }) =>
   `whitespace-nowrap text-[17px] transition-colors hover:text-[#0783f9] ${
@@ -47,6 +48,8 @@ function NavBar() {
               />
             </label>
           </form>
+
+          <DarkMode />
 
           <NavLink 
             className={(props) =>

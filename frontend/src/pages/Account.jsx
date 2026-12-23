@@ -101,7 +101,7 @@ export default function Account() {
           </div>
 
           <button className="flex w-fit items-center gap-3 rounded-lg bg-[#159BD5] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#1188BF] cursor-pointer"
-            onClick={() => navigate("/seller/register")}
+            onClick={() => navigate("/seller/application")}
           >
             Become a Seller
             <ChevronRight size={15} />
