@@ -154,7 +154,7 @@ export const fetchSellerData = async (req, res) => {
         business_address, tin_business_id,
         contact_number, store_description,
         government_id_url, business_permit_url,
-        proof_of_address_url, tin_url, status, information_confirmed
+        proof_of_address_url, tin_url, status, information_confirmed, updated_at
       FROM seller_applications
       WHERE user_id = $1`,
       [userId]
@@ -170,7 +170,8 @@ export const fetchSellerData = async (req, res) => {
         contactNumber: applicationDraft.contact_number,
         sellerDescription: applicationDraft.store_description,
         status: applicationDraft.status,
-        informationConfirmed: applicationDraft.information_confirmed
+        informationConfirmed: applicationDraft.information_confirmed,
+        submittedAt: applicationDraft.updated_at
       }
 
       const url = {
