@@ -25,8 +25,8 @@ export default function StepOne({ documents, form, confirmed, onChange, onConfir
             Business / Store Name <Required />
             <input
               required
-              name="name"
-              value={form.name}
+              name="storeName"
+              value={form.storeName}
               onChange={onChange}
               placeholder="Enter your store name"
               className={inputClass}
@@ -37,18 +37,18 @@ export default function StepOne({ documents, form, confirmed, onChange, onConfir
             Business Type <Required />
             <select
               required
-              name="type"
-              value={form.type}
+              name="businessType"
+              value={form.businessType}
               onChange={onChange}
               className={`${inputClass} text-[#64748B] cursor-pointer`}
             >
               <option value="" disabled>
                 Select business type
               </option>
-              <option>Sole proprietorship</option>
-              <option>Partnership</option>
-              <option>Corporation</option>
-              <option>Individual seller</option>
+              <option value="Sole proprietorship">Sole proprietorship</option>
+              <option value="Partnership">Partnership</option>
+              <option value="Corporation">Corporation</option>
+              <option value="Individual seller">Individual seller</option>
             </select>
           </label>
 
@@ -56,8 +56,8 @@ export default function StepOne({ documents, form, confirmed, onChange, onConfir
             Business Address <Required />
             <input
               required
-              name="address"
-              value={form.address}
+              name="businessAddress"
+              value={form.businessAddress}
               onChange={onChange}
               placeholder="House / Building, Street, Barangay, City / Municipality, Province"
               className={inputClass}
@@ -68,8 +68,8 @@ export default function StepOne({ documents, form, confirmed, onChange, onConfir
             TIN / Business ID <Required />
             <input
               required
-              name="tin"
-              value={form.tin}
+              name="tinId"
+              value={form.tinId}
               onChange={onChange}
               placeholder="Enter TIN or business ID"
               className={inputClass}
@@ -81,8 +81,8 @@ export default function StepOne({ documents, form, confirmed, onChange, onConfir
             <input
               required
               type="tel"
-              name="phone"
-              value={form.phone}
+              name="contactNumber"
+              value={form.contactNumber}
               onChange={onChange}
               placeholder="09XX XXX XXXX"
               className={inputClass}
@@ -92,15 +92,15 @@ export default function StepOne({ documents, form, confirmed, onChange, onConfir
           <label className={`${labelClass} sm:col-span-2`}>
             Seller Description (Optional)
             <textarea
-              name="description"
+              name="storeDescription"
               maxLength={250}
-              value={form.description}
+              value={form.storeDescription}
               onChange={onChange}
               placeholder="Briefly describe what you plan to sell..."
               className={`${inputClass} h-14 resize-none`}
             />
             <span className="mt-1 block text-[11px] font-normal text-[#6e7277]">
-              {form.description.length} / 250 characters
+              {form.storeDescription.length} / 500 characters
             </span>
           </label>
 

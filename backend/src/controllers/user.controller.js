@@ -2,6 +2,7 @@ import { query } from "../config/db.js";
 import AppError from "../../utils/AppError.js";
 import bcrypt from "bcryptjs";
 import jwt from 'jsonwebtoken';
+import { uploadApplicationDocuments } from "../services/user.service.js";
 
 const cookieOptions = {
   httpOnly: true,
@@ -132,7 +133,7 @@ export const logoutUser = async (req, res) => {
   res.status(200).json({ message: 'Logged out.' })
 }
 
-export const hasSellerRole = async (req, res) => {
+export const fetchSellerData = async (req, res) => {
   const userId = req.user.id;
 
   const sellerRes = await query(
@@ -146,8 +147,66 @@ export const hasSellerRole = async (req, res) => {
     [userId]
   );
 
-  if (sellerRes.rows.length === 0)
-    return res.status(200).json({ user: false })
+  if (sellerRes.rows.length === 0) {
+    const applicationDraftRes = await query(
+      `SELECT
+        store_name, business_type,
+        business_address, tin_business_id,
+        contact_number, store_description,
+        government_id_url, business_permit_url,
+        proof_of_address_url, tin_url, status, information_confirmed
+      FROM seller_applications
+      WHERE user_id = $1`,
+      [userId]
+    );
+    const applicationDraft = applicationDraftRes.rows[0];
+    
+    if (applicationDraft) {
+      const applicationData = {
+        storeName: applicationDraft.store_name,
+        businessType: applicationDraft.business_type,
+        businessAddress: applicationDraft.business_address,
+        tinId: applicationDraft.tin_business_id,
+        contactNumber: applicationDraft.contact_number,
+        sellerDescription: applicationDraft.store_description,
+        status: applicationDraft.status,
+        informationConfirmed: applicationDraft.information_confirmed
+      }
 
-  res.status(200).json({ user: sellerRes.rows[0] });
-} 
+      const url = {
+        governmentId: applicationDraft.government_id_url,
+        businessPermit: applicationDraft.business_permit_url,
+        proofAddress: applicationDraft.proof_of_address_url,
+        tin: applicationDraft.tin_url,
+      }
+
+      return res.status(200).json({
+        message: 'Your seller application is waiting. Pick up where you left off!',
+        user: {
+          ...applicationData, 
+          url
+        },
+        isSeller: false
+      })
+    }
+      return res.status(200).json({ 
+        message: 'Ready to become a seller? Apply here!',
+        user: null,
+        isSeller: false 
+      })
+  }
+
+  res.status(200).json({ 
+    message: 'You can now manage your store and seller activities.',
+    user: sellerRes.rows[0],
+    isSeller: true
+  });
+}
+
+export const saveDraftApplication = async (req, res) => {
+  const body = req.body || {};
+
+  const application = await uploadApplicationDocuments(req, body);
+
+  res.status(200).json({ message: 'Application draft saved successfully.', application });
+};
