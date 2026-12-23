@@ -10,6 +10,7 @@ import StepThree from "../../components/features/registration/StepThree";
 import api from "../../lib/axios.js";
 import toast from "react-hot-toast";
 import AuthContext from "../../context/authContext.jsx";
+import ApplicationStatus from "../../components/features/registration/ApplicationStatus.jsx";
 
 const documents = [
   {
@@ -148,6 +149,7 @@ export default function SellerRegistration() {
           sellerDescription: savedApplication.store_description,
           informationConfirmed: savedApplication.information_confirmed,
           status: savedApplication.status,
+          submittedAt: savedApplication.updated_at,
           url: {
             governmentId: savedApplication.government_id_url,
             businessPermit: savedApplication.business_permit_url,
@@ -173,69 +175,74 @@ export default function SellerRegistration() {
 
   return (
     <div className="min-h-screen bg-[#F7F9FB] text-[#172033]">
-      <header className="px-7 pt-4 text-xs font-medium text-[#64748B]">
-        Seller Application
-      </header>
+      {sellerDraftApplication?.status === 'draft'|| !sellerDraftApplication?.status
+        ? <>
+            <header className="px-7 pt-4 text-xs font-medium text-[#64748B]">
+              Seller Application
+            </header>
 
-      <main className="mx-auto max-w-360 px-4 pb-5 sm:px-6">
-        <h1 className="text-xl font-bold tracking-tight">
-          {step === 3 ? "Review & Submit" : "Become a Seller"}
-        </h1>
-        <p className="mt-1 text-sm text-[#64748B]">
-          {step === 1
-            ? "Complete your seller application to get verified and start selling on EasyPC."
-            : step === 2
-              ? "Upload the required documents to verify your seller account."
-              : "Review your information and documents before submitting your seller application."}
-        </p>
+            <main className="mx-auto max-w-360 px-4 pb-5 sm:px-6">
+              <h1 className="text-xl font-bold tracking-tight">
+                {step === 3 ? "Review & Submit" : "Become a Seller"}
+              </h1>
+              <p className="mt-1 text-sm text-[#64748B]">
+                {step === 1
+                  ? "Complete your seller application to get verified and start selling on EasyPC."
+                  : step === 2
+                    ? "Upload the required documents to verify your seller account."
+                    : "Review your information and documents before submitting your seller application."}
+              </p>
 
-        <div className="mt-5">
-          <Progress step={step} />
-        </div>
+              <div className="mt-5">
+                <Progress step={step} />
+              </div>
 
-        {step === 1 && (
-          <StepOne
-            documents={documents}
-            form={form}
-            confirmed={confirmed}
-            onChange={updateForm}
-            onConfirm={setConfirmed}
-            onContinue={nextStep}
-          />
-        )}
-        {step === 2 && (
-          <StepTwo
-            documents={documents}
-            files={files}
-            savedDocuments={savedDocuments}
-            allUploaded={allUploaded}
-            uploadedCount={totalUploadedCount}
-            onFileChange={updateFile}
-            onBack={back}
-            onContinue={nextStep}
-            uploadApplication={uploadApplication}
-            isSavingDraft={isSavingDraft}
-            canSaveDraft={canSaveDraft}
-          />
-        )}
-        {step === 3 && (
-          <StepThree
-            documents={documents}
-            formFields={formFields}
-            form={form}
-            files={files}
-            savedDocuments={savedDocuments}
-            reviewConfirmed={reviewConfirmed}
-            submitted={submitted}
-            onReviewConfirm={setReviewConfirmed}
-            onBack={back}
-            uploadApplication={uploadApplication}
-            isSavingDraft={isSavingDraft}
-            canSaveDraft={canSaveDraft}
-            canSubmitApplication={canSubmitApplication}
-          />
-        )}
-      </main>
+              {step === 1 && (
+                <StepOne
+                  documents={documents}
+                  form={form}
+                  confirmed={confirmed}
+                  onChange={updateForm}
+                  onConfirm={setConfirmed}
+                  onContinue={nextStep}
+                />
+              )}
+              {step === 2 && (
+                <StepTwo
+                  documents={documents}
+                  files={files}
+                  savedDocuments={savedDocuments}
+                  allUploaded={allUploaded}
+                  uploadedCount={totalUploadedCount}
+                  onFileChange={updateFile}
+                  onBack={back}
+                  onContinue={nextStep}
+                  uploadApplication={uploadApplication}
+                  isSavingDraft={isSavingDraft}
+                  canSaveDraft={canSaveDraft}
+                />
+              )}
+              {step === 3 && (
+                <StepThree
+                  documents={documents}
+                  formFields={formFields}
+                  form={form}
+                  files={files}
+                  savedDocuments={savedDocuments}
+                  reviewConfirmed={reviewConfirmed}
+                  submitted={submitted}
+                  onReviewConfirm={setReviewConfirmed}
+                  onBack={back}
+                  uploadApplication={uploadApplication}
+                  isSavingDraft={isSavingDraft}
+                  canSaveDraft={canSaveDraft}
+                  canSubmitApplication={canSubmitApplication}
+                />
+              )}
+            </main>
+          </>
+        : <ApplicationStatus application={sellerDraftApplication} />
+    }
     </div>
   );
 }
