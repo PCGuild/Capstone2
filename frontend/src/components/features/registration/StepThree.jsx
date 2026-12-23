@@ -118,8 +118,9 @@ export default function StepThree({
           <p className="text-xs font-bold">What happens after submission?</p>
           <ol className="mt-2 list-decimal space-y-1.5 pl-4 text-[10px] leading-relaxed text-[#52627A]">
             <li>Your application will be reviewed by the seller verification team.</li>
-            <li>You can monitor your application status from your Seller Center.</li>
-            <li>Once approved, your account will be marked as a verified seller.</li>
+            <li>Please wait 1-2 days for your application to be verified.</li>
+            <li>You cannot edit your application information after submitting it.</li>
+            <li>After your application is approved, you can access your seller dashboard, manage your products, and start selling on PCGuild.</li>
           </ol>
         </div>
 
@@ -144,14 +145,14 @@ export default function StepThree({
           <button
             onClick={() => uploadApplication('draft')}
             disabled={!canSaveDraft}
-            className="rounded-md border border-[#D9DEE5] bg-white px-3 py-2 text-[8px] font-semibold cursor-pointer disabled:cursor-wait disabled:opacity-50"
+            className="rounded-md border border-[#D9DEE5] bg-white px-3 py-2 text-[8px] font-semibold cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isSavingDraft ? "Saving..." : "Save Draft"}
           </button>
           <button
             disabled={!reviewConfirmed || !canSubmitApplication}
             onClick={() => uploadApplication('pending')}
-            className="rounded-md bg-[#16B978] px-3 py-2 text-[8px] font-semibold text-white disabled:opacity-50 cursor-pointer"
+            className="rounded-md bg-[#16B978] px-3 py-2 text-[8px] font-semibold text-white disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             {submitted ? "Submitted" : "Submit Application"}
           </button>
