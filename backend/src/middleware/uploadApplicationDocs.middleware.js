@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import multer from 'multer';
 import { fileTypeFromBuffer } from 'file-type';
 import supabase from '../config/supabase.js';
+import makeUsername from '../../utils/makeUsername.js';
 import AppError from '../../utils/AppError.js';
 
 const bucketName = process.env.SUPABASE_APPLICATION_DOCS_BUCKET || 'application-documents';
@@ -26,17 +27,6 @@ const toMulterError = (error) => {
     return new AppError('Only one file is allowed for each document field.', 400);
   }
   return new AppError('The uploaded documents could not be processed.', 400);
-};
-
-const makeUsername = (name, userId) => {
-  const base = (name || 'user')
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '') || 'user';
-
-  return `${base}-${userId}`;
 };
 
 export function parseApplicationDocs(req, res, next) {
