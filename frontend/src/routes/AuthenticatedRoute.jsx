@@ -42,7 +42,7 @@ function AuthenticatedRoute() {
 
     const fetchSellerData = async () => {
       try {
-        const { data } = await api.get('/user/seller/fetch_data');
+        const { data } = await api.get('/users/seller/fetch_data');
         if (isActive) {
           setSellerDraftApplication(data.isSeller ? null : data.user || null);
           setSellerCheck({

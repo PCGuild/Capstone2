@@ -138,10 +138,11 @@ export const fetchSellerData = async (req, res) => {
 
   const sellerRes = await query(
     `SELECT 
-      seller_id, user_id, 
       store_username, store_name, 
-      contact_email, phone, 
-      verification_status, created_at
+      contact_email, contact_number,
+      business_type, business_address, 
+      tin_business_id, store_description,
+      created_at
     FROM sellers
     WHERE user_id = $1`,
     [userId]

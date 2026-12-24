@@ -31,14 +31,14 @@ export const approveSellerApplication = async (req, res) => {
        SET status = 'approved', updated_at = NOW()
        WHERE id = $1 AND user_id = $2 AND status = 'pending'
        RETURNING id, user_id, store_name, contact_number,
-                 business_type, tin_business_id, store_description
+                 business_type, business_address, tin_business_id, store_description
      )
      INSERT INTO sellers (
        user_id, application_id, store_username, store_name,
-       contact_number, business_type, tin_business_id, store_description
+       contact_number, business_type, business_address, tin_business_id, store_description
      )
      SELECT user_id, id, $3, store_name,
-            contact_number, business_type, tin_business_id, store_description
+            contact_number, business_type, business_address, tin_business_id, store_description
      FROM approved_application
      RETURNING *`,
     [application.id, userId, storeUsername]
