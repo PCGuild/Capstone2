@@ -10,7 +10,7 @@ function AuthProvider({ children }) {
 
   const login = async (body) => {
     try {
-      const res = await api.post('/user/login', body);
+      const res = await api.post('/users/login', body);
       setUser(res.data.user);
       toast.success(res.data.message);
     } catch (err) {
@@ -23,7 +23,7 @@ function AuthProvider({ children }) {
     setIsLoading(true);
     const toastId = toast.loading('Logging out...');
     try {
-      const res = await api.post('/user/logout');
+      const res = await api.post('/users/logout');
       setUser(null);
       toast.success(res.data.message, {
         id: toastId
@@ -40,7 +40,7 @@ function AuthProvider({ children }) {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const { data } = await api.get('/user/check-auth');
+        const { data } = await api.get('/users/check-auth');
         setUser(data.user);
       } catch (err) {
         console.log(err)

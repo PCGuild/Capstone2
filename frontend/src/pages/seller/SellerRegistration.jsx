@@ -135,7 +135,7 @@ export default function SellerRegistration() {
     });
 
     try {
-      const { data } = await api.post("/user/seller/application/draft", payload, {
+      const { data } = await api.post("/users/seller/application/draft", payload, {
         headers: { "Content-Type": "multipart/form-data" },
       });
       const savedApplication = data.application;
