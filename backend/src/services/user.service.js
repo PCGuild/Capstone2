@@ -51,9 +51,13 @@ export async function uploadApplicationDocuments(req, body) {
         business_permit_url,
         proof_of_address_url,
         tin_url,
-        status
+        status,
+        submitted_at
       )
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+      VALUES (
+        $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,
+        CASE WHEN $13 = 'pending' THEN NOW() ELSE NULL END
+      )
       ON CONFLICT (user_id)
       DO UPDATE SET
         store_name = EXCLUDED.store_name,
@@ -83,6 +87,10 @@ export async function uploadApplicationDocuments(req, body) {
           EXCLUDED.status,
           seller_applications.status
         ),
+        submitted_at = CASE
+          WHEN EXCLUDED.status = 'pending' THEN NOW()
+          ELSE seller_applications.submitted_at
+        END,
         information_confirmed = COALESCE(
           EXCLUDED.information_confirmed,
           seller_applications.information_confirmed
