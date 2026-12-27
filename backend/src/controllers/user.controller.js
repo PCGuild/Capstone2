@@ -184,17 +184,6 @@ export const fetchSellerData = async (req, res) => {
       })
   }
 
-  const token = jwt.sign(
-    { id: sellerRes.seller_id },
-    process.env.JWT_SECRET,
-    { expiresIn: '7d' }
-  );
-
-  res.cookie('app_token', token, {
-    ...cookieOptions,
-    maxAge: 7 * 24 * 60 * 60 * 1000
-  });
-
   res.status(200).json({ 
     message: 'You can now manage your store and seller activities.',
     user: sellerRes,
