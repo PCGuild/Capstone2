@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import api from '../lib/axios.js';
 
 function Signup() {
   const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '' });
   const [agreed, setAgreed] = useState(false);
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (event) => {
@@ -13,32 +14,33 @@ function Signup() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setMessage('');
+    setMessage(null);
 
     if (!agreed) {
-      setMessage('Please agree to the Terms and Conditions and Privacy Policy.');
+      setMessage({ type: 'error', text: 'Please agree to the Terms and Conditions and Privacy Policy.' });
       return;
     }
     if (form.password !== form.confirmPassword) {
-      setMessage('Passwords do not match.');
+      setMessage({ type: 'error', text: 'Passwords do not match.' });
       return;
     }
 
     setIsSubmitting(true);
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/api/users/signup-user`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify(form),
+      const res = await api.post('/users/signup', form);
+      const result = res.data;
+      if (!res) throw new Error(result.message || 'Unable to create your account.');
+      setMessage({
+        type: 'success',
+        text: result.message || 'Your account has been created successfully.',
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.message || 'Unable to create your account.');
-      setMessage(result.message || 'Your account has been created successfully.');
       setForm({ name: '', email: '', password: '', confirmPassword: '' });
       setAgreed(false);
     } catch (error) {
-      setMessage(error.message || 'Unable to connect to the server. Please try again.');
+      setMessage({
+        type: 'error',
+        text: error.response?.data?.message || 'Unable to connect to the server. Please try again.',
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -168,7 +170,18 @@ function Signup() {
               </label>
             </div>
 
-            {message && <p className="-mt-2 mb-3.5 text-xs leading-[1.4] text-[#b42318]" role="status">{message}</p>}
+          {message && (
+            <p
+              className={`-mt-2 mb-3.5 text-xs leading-[1.4] underline ${
+                message.type === 'success'
+                  ? 'text-green-700 dark:text-green-400'
+                  : 'text-[#b42318] dark:text-red-400'
+              }`}
+              role="status"
+            >
+              {message.text}
+            </p>
+          )}
             <button className="min-h-10.5 w-full cursor-pointer rounded-[11px] border-0 bg-[#087ffa] text-[19px] font-semibold text-white hover:bg-[#006ee0] disabled:cursor-wait disabled:opacity-70" type="submit" disabled={isSubmitting}>
               {isSubmitting ? 'Creating Account...' : 'Create Account'}
             </button>

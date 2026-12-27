@@ -23,6 +23,7 @@ export default function StepThree({
   isSavingDraft,
   canSaveDraft,
   canSubmitApplication,
+  isLoading
 }) {
   return (
     <div className="mt-4 grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.8fr)_minmax(280px,0.95fr)]">
@@ -152,7 +153,9 @@ export default function StepThree({
           <button
             disabled={!reviewConfirmed || !canSubmitApplication}
             onClick={() => uploadApplication('pending')}
-            className="rounded-md bg-[#16B978] px-3 py-2 text-[8px] font-semibold text-white disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className={`rounded-md bg-[#16B978] px-3 py-2 text-[8px] font-semibold text-white disabled:opacity-50 cursor-pointer
+              ${isLoading ? 'disabled:cursor-progress' : 'disabled:cursor-not-allowed'}
+              `}
           >
             {submitted ? "Submitted" : "Submit Application"}
           </button>

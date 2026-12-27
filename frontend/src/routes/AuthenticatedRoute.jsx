@@ -110,7 +110,7 @@ function AuthenticatedRoute() {
   }
 
   if (sellerCheck.status === 'seller') {
-    return <Navigate to="/account" replace />;
+    return <Navigate to="/seller" replace />;
   }
 
   return <Outlet />;
