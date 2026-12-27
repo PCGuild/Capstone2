@@ -15,6 +15,7 @@ import SellerRegistration from "../pages/seller/SellerRegistration"
 
 function AppRoutes() {
   return (
+  // Keep route guards waiting until the initial session check completes.
     <Routes>
       <Route element={<UnprotectedRoutes />}>
         <Route path="/login" element={<Login />} />

@@ -4,7 +4,7 @@ import api from '../lib/axios.js';
 import toast from 'react-hot-toast';
 
 function AuthProvider({ children }) {
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [user, setUser] = useState(null);
   const [sellerDraftApplication, setSellerDraftApplication] = useState(null);
 
