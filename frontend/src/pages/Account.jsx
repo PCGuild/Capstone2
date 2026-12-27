@@ -70,7 +70,7 @@ const stats = [
 export default function Account() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("Overview");
-  const { user, logout } = useContext(AuthContext);
+  const { user, logout, setActiveMode } = useContext(AuthContext);
   const initials = user.name.split(" ")
     .map((n) => n[0]).join("").toUpperCase() || null;
 
@@ -101,7 +101,10 @@ export default function Account() {
           </div>
 
           <button className="flex w-fit items-center gap-3 rounded-lg bg-[#159BD5] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#1188BF] cursor-pointer"
-            onClick={() => navigate("/seller")}
+            onClick={() => {
+              setActiveMode("seller");
+              navigate("/seller");
+            }}
           >
             Become a Seller
             <ChevronRight size={15} />

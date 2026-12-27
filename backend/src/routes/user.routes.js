@@ -1,18 +1,18 @@
 import express from 'express';
 import { getUserData, signupUser, loginUser, logoutUser, fetchSellerData, saveDraftApplication } from '../controllers/user.controller.js';
-import authentication from '../middleware/auth.middleware.js';
+import authBuyer from '../middleware/auth.buyer.middleware.js';
 import { parseApplicationDocs } from '../middleware/uploadApplicationDocs.middleware.js';
 
 const router = express.Router();
 
-router.get('/check-auth', authentication, getUserData);
 router.post('/signup', signupUser);
 router.post('/login', loginUser);
-router.post('/logout', authentication, logoutUser);
-router.get('/seller/fetch_data', authentication, fetchSellerData);
+router.get('/check-auth', authBuyer, getUserData);
+router.post('/logout', authBuyer, logoutUser);
+router.get('/seller/fetch_data', authBuyer, fetchSellerData);
 router.post(
   '/seller/application/draft', 
-  authentication, 
+  authBuyer, 
   parseApplicationDocs,
   saveDraftApplication
 );

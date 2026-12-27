@@ -123,9 +123,9 @@ export const logoutUser = async (req, res) => {
 export const fetchSellerData = async (req, res) => {
   const userId = req.user.id;
 
-  const sellerRes = await query(
+  const sellerRes = (await query(
     `SELECT 
-      store_username, store_name, 
+      seller_id, store_username, store_name, 
       contact_email, contact_number,
       business_type, business_address, 
       tin_business_id, store_description,
@@ -133,10 +133,10 @@ export const fetchSellerData = async (req, res) => {
     FROM sellers
     WHERE user_id = $1`,
     [userId]
-  );
+  )).rows[0];
 
-  if (sellerRes.rows.length === 0) {
-    const applicationDraftRes = await query(
+  if (!sellerRes) {
+    const applicationDraftRes = (await query(
       `SELECT
         store_name, business_type,
         business_address, tin_business_id,
@@ -146,27 +146,26 @@ export const fetchSellerData = async (req, res) => {
       FROM seller_applications
       WHERE user_id = $1`,
       [userId]
-    );
-    const applicationDraft = applicationDraftRes.rows[0];
+    )).rows[0];
     
-    if (applicationDraft) {
+    if (applicationDraftRes) {
       const applicationData = {
-        storeName: applicationDraft.store_name,
-        businessType: applicationDraft.business_type,
-        businessAddress: applicationDraft.business_address,
-        tinId: applicationDraft.tin_business_id,
-        contactNumber: applicationDraft.contact_number,
-        sellerDescription: applicationDraft.store_description,
-        status: applicationDraft.status,
-        informationConfirmed: applicationDraft.information_confirmed,
-        submittedAt: applicationDraft.updated_at
+        storeName: applicationDraftRes.store_name,
+        businessType: applicationDraftRes.business_type,
+        businessAddress: applicationDraftRes.business_address,
+        tinId: applicationDraftRes.tin_business_id,
+        contactNumber: applicationDraftRes.contact_number,
+        sellerDescription: applicationDraftRes.store_description,
+        status: applicationDraftRes.status,
+        informationConfirmed: applicationDraftRes.information_confirmed,
+        submittedAt: applicationDraftRes.updated_at
       }
 
       const url = {
-        governmentId: applicationDraft.government_id_url,
-        businessPermit: applicationDraft.business_permit_url,
-        proofAddress: applicationDraft.proof_of_address_url,
-        tin: applicationDraft.tin_url,
+        governmentId: applicationDraftRes.government_id_url,
+        businessPermit: applicationDraftRes.business_permit_url,
+        proofAddress: applicationDraftRes.proof_of_address_url,
+        tin: applicationDraftRes.tin_url,
       }
 
       return res.status(200).json({
@@ -187,7 +186,7 @@ export const fetchSellerData = async (req, res) => {
 
   res.status(200).json({ 
     message: 'You can now manage your store and seller activities.',
-    user: sellerRes.rows[0],
+    user: sellerRes,
     isSeller: true
   });
 }
