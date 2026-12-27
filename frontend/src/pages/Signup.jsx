@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import api from '../lib/axios.js';
 
 function Signup() {
   const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '' });
@@ -26,12 +27,16 @@ function Signup() {
 
     setIsSubmitting(true);
     try {
+<<<<<<< HEAD
       const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/api/users/signup-user`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
         body: JSON.stringify(form),
       });
+=======
+      const response = api.post('/users/signup', form);
+>>>>>>> feature/auth
       const result = await response.json();
       if (!response.ok) throw new Error(result.message || 'Unable to create your account.');
       setMessage(result.message || 'Your account has been created successfully.');

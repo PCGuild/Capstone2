@@ -31,7 +31,7 @@ export const getUserData = async (req, res) => {
 
 
 export const signupUser = async (req, res) => {
-  const { name, email, phone, password, confirmPassword } = req.body;
+  const { name, email, password, confirmPassword } = req.body;
   
   if (!name || !email || !password || !confirmPassword)
     throw new AppError('All fields are required!', 400);
@@ -45,22 +45,9 @@ export const signupUser = async (req, res) => {
     [email]
   );
 
-  let isNumberExists;
-
-  if (phone) {
-    isNumberExists = await query(
-      `SELECT phone FROM users
-      WHERE phone = $1`,
-      [phone]
-    )
-  }
-
   if (isEmailExists.rows.length > 0)
     throw new AppError('This email is already registered.', 409)
   
-  if (isNumberExists?.rows.length > 0)
-    throw new AppError('This phone number is already registered. Please use a different one.', 409);
-
   const hashedPassword = await bcrypt.hash(password, 10);
 
   const results = await query(
