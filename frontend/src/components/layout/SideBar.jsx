@@ -1,6 +1,5 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import {
-  ArrowLeftRight,
   BarChart3,
   Box,
   House,
@@ -22,8 +21,7 @@ const links = [
 ];
 
 export default function SideBar({ seller }) {
-  const { user, logout, setActiveMode } = useContext(AuthContext);
-  const navigate = useNavigate();
+  const { user, logout } = useContext(AuthContext);
   const storeName = seller?.store_name?.trim() || "Your Store";
   const userName = user?.name?.trim() || "Seller";
   const initials = userName
@@ -72,18 +70,6 @@ export default function SideBar({ seller }) {
         ))}
       </nav>
 
-      <button
-        type="button"
-        onClick={() => {
-          setActiveMode("buyer");
-          navigate("/");
-        }}
-        className="mt-3 flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 dark:text-[#A1AAB8] dark:hover:bg-[#273342] dark:hover:text-[#F1F5F9] cursor-pointer"
-      >
-        <ArrowLeftRight size={16} aria-hidden="true" />
-        Switch to Buyer
-      </button>
-
       <div className="mt-4 flex items-center gap-2 border-t border-slate-200 px-1.5 pt-3 dark:border-[#303946] lg:mt-auto">
         <div className="grid size-8 shrink-0 place-items-center rounded-full bg-slate-100 text-xs font-semibold text-slate-700 dark:bg-[#303946] dark:text-[#F1F5F9]" aria-hidden="true">
           {initials}
@@ -97,7 +83,7 @@ export default function SideBar({ seller }) {
         <button
           type="button"
           onClick={logout}
-          className="grid size-8 shrink-0 place-items-center rounded-md text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-[#A1AAB8] dark:hover:bg-[#273342] dark:hover:text-[#F1F5F9] cursor-pointer"
+          className="grid size-8 shrink-0 place-items-center rounded-md text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-[#A1AAB8] dark:hover:bg-[#273342] dark:hover:text-[#F1F5F9]"
           aria-label="Log out"
           title="Log out"
         >

@@ -15,7 +15,7 @@ const sectionLabels = {
 };
 
 export default function SellerRoutes() {
-  const { isAuthenticated, isLoading, user, setSellerDraftApplication, setActiveMode } = useContext(AuthContext);
+  const { isAuthenticated, isLoading, user, setSellerDraftApplication } = useContext(AuthContext);
   const userKey = user?.user_id ?? user?.id ?? user?.email ?? null;
   const [sellerCheck, setSellerCheck] = useState({ userKey: null, status: "idle", seller: null });
 
@@ -29,7 +29,6 @@ export default function SellerRoutes() {
         if (!isActive) return;
 
         setSellerDraftApplication(data.isSeller ? null : data.user || null);
-        if (data.isSeller) setActiveMode("seller");
         setSellerCheck({
           userKey,
           status: data.isSeller ? "seller" : "buyer",
@@ -44,7 +43,7 @@ export default function SellerRoutes() {
     return () => {
       isActive = false;
     };
-  }, [isAuthenticated, isLoading, setActiveMode, setSellerDraftApplication, user, userKey]);
+  }, [isAuthenticated, isLoading, setSellerDraftApplication, user, userKey]);
 
   if (isLoading) return <SessionLoading />;
   if (!isAuthenticated || !user) return <Navigate to="/login" replace />;

@@ -1,34 +1,12 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import AuthContext from './authContext.jsx';
 import api from '../lib/axios.js';
 import toast from 'react-hot-toast';
-
-const ACTIVE_MODE_KEY = 'activeMode';
-
-function getInitialActiveMode() {
-  try {
-    return window.localStorage.getItem(ACTIVE_MODE_KEY) === 'seller' ? 'seller' : 'buyer';
-  } catch {
-    return 'buyer';
-  }
-}
 
 function AuthProvider({ children }) {
   const [isLoading, setIsLoading] = useState(true);
   const [user, setUser] = useState(null);
   const [sellerDraftApplication, setSellerDraftApplication] = useState(null);
-  const [activeMode, setActiveModeState] = useState(getInitialActiveMode);
-
-  const setActiveMode = useCallback((mode) => {
-    if (mode !== 'buyer' && mode !== 'seller') return;
-
-    setActiveModeState(mode);
-    try {
-      window.localStorage.setItem(ACTIVE_MODE_KEY, mode);
-    } catch {
-      // Keep the selected mode for this session if storage is unavailable.
-    }
-  }, []);
 
   const login = async (body) => {
     try {
@@ -80,14 +58,12 @@ function AuthProvider({ children }) {
     setUser,
     sellerDraftApplication,
     setSellerDraftApplication,
-    activeMode,
-    setActiveMode,
     isAuthenticated: Boolean(user),
     isLoading,
     setIsLoading,
     login,
     logout,
-  }), [user, isLoading, sellerDraftApplication, activeMode, setActiveMode]);
+  }), [user, isLoading, sellerDraftApplication]);
 
   return (
     <AuthContext.Provider value={value}>

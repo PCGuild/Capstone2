@@ -1,12 +1,11 @@
-import { Outlet, Navigate, useLocation } from "react-router-dom";
+import { Outlet, Navigate } from "react-router-dom";
 import { useContext } from "react";
 import AuthContext from "../context/authContext";
 import NavBar from "../components/layout/NavBar";
 import SessionLoading from "./SessionLoading";
 
 function BuyerRoutes() {
-  const { isLoading, isAuthenticated, user, activeMode } = useContext(AuthContext);
-  const location = useLocation();
+  const { isLoading, isAuthenticated, user } = useContext(AuthContext);
 
   if (isLoading) {
     return <SessionLoading />;
@@ -14,10 +13,6 @@ function BuyerRoutes() {
 
   if (!isAuthenticated || !user) {
     return <Navigate to="/login" replace />;
-  }
-
-  if (location.pathname === "/" && activeMode === "seller") {
-    return <Navigate to="/seller" replace />;
   }
 
   return (
