@@ -12,6 +12,7 @@ import Messages from "../pages/Messages"
 import Account from "../pages/Account"
 import Shop from "../pages/Shop"
 import SellerRegistration from "../pages/seller/SellerRegistration"
+import SellerRoutes, { SellerDashboard, SellerSection } from "./SellerRoutes"
 
 function AppRoutes() {
   return (
@@ -32,6 +33,10 @@ function AppRoutes() {
       </Route>
       <Route element={<AuthenticatedRoute />}>
         <Route path="/seller/application" element={<SellerRegistration />} />
+      </Route>
+      <Route element={<SellerRoutes />}>
+        <Route path="/seller" element={<SellerDashboard />} />
+        <Route path="/seller/:section" element={<SellerSection />} />
       </Route>
     </Routes>
   )
