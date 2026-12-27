@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
-import AuthProvider from './context/authProvider.jsx';
+import AuthProvider from './context/AuthProvider.jsx';
 import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
 import Brands from './pages/Brands.jsx';
