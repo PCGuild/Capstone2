@@ -52,10 +52,10 @@ export const signupUser = async (req, res) => {
 
   const results = await query(
     `INSERT INTO users
-    (name, email, password_hash, phone)
-    VALUES ($1, $2, $3, $4)
-    RETURNING user_id, name, email, phone`,
-    [name, email, hashedPassword, phone || null]
+    (name, email, password_hash)
+    VALUES ($1, $2, $3)
+    RETURNING user_id, name, email`,
+    [name, email, hashedPassword]
   )
 
   res.status(201).json({

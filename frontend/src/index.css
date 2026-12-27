@@ -79,7 +79,7 @@ html.dark :is(
   [class~="text-[#52627A]"], [class~="text-[#53575e]"], [class~="text-[#64748B]"],
   [class~="text-[#6B7280]"], [class~="text-[#6e7277]"], [class~="text-[#777]"],
   [class~="text-[#8390A5]"], [class~="text-[#888]"], [class~="text-[#9CA3AF]"],
-  [class~="text-[#aaa]"], [class~="text-[#b42318]"]
+  [class~="text-[#aaa]"]
 ) {
   color: var(--text-secondary);
 }
@@ -106,7 +106,7 @@ html.dark :is(
 html.dark :is(
   [class~="text-slate-800"], [class~="text-slate-700"], [class~="text-slate-600"],
   [class~="text-slate-500"], [class~="text-red-900"], [class~="text-red-700"],
-  [class~="text-green-700"], [class~="text-blue-700"], [class~="text-orange-700"],
+  [class~="text-blue-700"], [class~="text-orange-700"],
   [class~="text-emerald-700"]
 ) {
   color: var(--text-secondary);
