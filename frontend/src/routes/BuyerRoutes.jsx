@@ -2,16 +2,13 @@ import { Outlet, Navigate } from "react-router-dom";
 import { useContext } from "react";
 import AuthContext from "../context/authContext";
 import NavBar from "../components/layout/NavBar";
+import SessionLoading from "./SessionLoading";
 
 function BuyerRoutes() {
   const { isLoading, isAuthenticated, user } = useContext(AuthContext);
 
   if (isLoading) {
-    return (
-      <div className="grid min-h-screen place-items-center" role="status">
-        Checking your session...
-      </div>
-    );
+    return <SessionLoading />;
   }
 
   if (!isAuthenticated || !user) {
