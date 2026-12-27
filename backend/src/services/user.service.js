@@ -55,8 +55,9 @@ export async function uploadApplicationDocuments(req, body) {
         submitted_at
       )
       VALUES (
-        $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,
-        CASE WHEN $13 = 'pending' THEN NOW() ELSE NULL END
+        $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12,
+        $13::varchar(20),
+        CASE WHEN $13::varchar(20) = 'pending' THEN NOW() ELSE NULL END
       )
       ON CONFLICT (user_id)
       DO UPDATE SET

@@ -56,6 +56,7 @@ const formFields = [
 ];
 
 export default function SellerRegistration() {
+  const [ isLoading, setIsLoading ] = useState(false);
   const { sellerDraftApplication, setSellerDraftApplication } = useContext(AuthContext);
   const [step, setStep] = useState(1);
   const [confirmed, setConfirmed] = useState(sellerDraftApplication?.informationConfirmed);
@@ -107,6 +108,7 @@ export default function SellerRegistration() {
   const back = () => setStep((current) => Math.max(1, current - 1));
 
   const uploadApplication = async (status) => {
+    setIsLoading(true);
     if (status === 'draft') {
       if (!canSaveDraft) return;
       setIsSavingDraft(true);
@@ -167,6 +169,7 @@ export default function SellerRegistration() {
         error.response?.data?.message || "Could not save your application draft."
       );
     } finally {
+      setIsLoading(false);
       if (status === 'draft') {
         setIsSavingDraft(false);
       }
@@ -237,6 +240,7 @@ export default function SellerRegistration() {
                   isSavingDraft={isSavingDraft}
                   canSaveDraft={canSaveDraft}
                   canSubmitApplication={canSubmitApplication}
+                  isLoading={isLoading}
                 />
               )}
             </main>
